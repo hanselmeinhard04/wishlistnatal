@@ -3,25 +3,24 @@ import { google } from "googleapis";
 import { NextResponse } from "next/server";
 
 interface AddRequest {
-  name: string;
-  w1: string;
-  w2: string;
-  w3: string;
+  name?: string;
+  wishlist?: string;
+  w1?: string;
 }
 
 export async function POST(request: Request) {
   try {
     const body: AddRequest = await request.json();
+    const name = body.name?.trim() ?? "";
+    const wishlist = (body.wishlist ?? body.w1 ?? "").trim();
 
-    // Validasi input
-    if (!body.name || !body.w1 || !body.w2 || !body.w3) {
+    if (!name || !wishlist) {
       return NextResponse.json(
-        { error: "Semua field harus diisi." },
+        { error: "Name and wishlist are required." },
         { status: 400 }
       );
     }
 
-    // Auth ke Google Sheets
     const auth = new google.auth.JWT({
       email: process.env.GOOGLE_SERVICE_EMAIL!,
       key: process.env.GOOGLE_PRIVATE_KEY!.replace(/\\n/gm, "\n"),
@@ -30,13 +29,12 @@ export async function POST(request: Request) {
 
     const sheets = google.sheets({ version: "v4", auth });
 
-    // Append ke Sheet1 kolom A:D
     await sheets.spreadsheets.values.append({
       spreadsheetId: process.env.GOOGLE_SHEET_ID!,
-      range: "Sheet1!A:D",
+      range: "Sheet1!A:B",
       valueInputOption: "RAW",
       requestBody: {
-        values: [[body.name, body.w1, body.w2, body.w3]],
+        values: [[name, wishlist]],
       },
     });
 

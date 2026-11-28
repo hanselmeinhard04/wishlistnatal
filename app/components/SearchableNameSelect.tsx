@@ -1,0 +1,327 @@
+"use client";
+
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+
+interface SearchableNameSelectProps {
+  id?: string;
+  name?: string;
+  label: string;
+  options: string[];
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  required?: boolean;
+  invalid?: boolean;
+  describedBy?: string;
+}
+
+export default function SearchableNameSelect({
+  id,
+  name = "name",
+  label,
+  options,
+  value,
+  onChange,
+  placeholder = "Select or search a name...",
+  required = false,
+  invalid = false,
+  describedBy,
+}: SearchableNameSelectProps) {
+  const generatedId = useId();
+  const controlId = id ?? `name-select-${generatedId}`;
+  const listboxId = `${controlId}-listbox`;
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [highlightedIndex, setHighlightedIndex] = useState(0);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const sortedOptions = useMemo(
+    () =>
+      [...options].sort((a, b) =>
+        a.localeCompare(b, "id", { sensitivity: "base" })
+      ),
+    [options]
+  );
+
+  const filteredOptions = useMemo(() => {
+    const trimmed = query.trim().toLowerCase();
+    if (!trimmed) return sortedOptions;
+    return sortedOptions.filter((opt) => opt.toLowerCase().includes(trimmed));
+  }, [query, sortedOptions]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      requestAnimationFrame(() => {
+        searchInputRef.current?.focus();
+      });
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const activeEl = optionRefs.current[highlightedIndex];
+    activeEl?.scrollIntoView({ block: "nearest" });
+  }, [highlightedIndex, isOpen]);
+
+  const openDropdown = () => {
+    setQuery("");
+    const currentIdx = value ? sortedOptions.indexOf(value) : 0;
+    setHighlightedIndex(currentIdx >= 0 ? currentIdx : 0);
+    setIsOpen(true);
+  };
+
+  const closeDropdown = (restoreFocus = false) => {
+    setIsOpen(false);
+    setQuery("");
+    if (restoreFocus) {
+      triggerRef.current?.focus();
+    }
+  };
+
+  const selectOption = (selected: string) => {
+    onChange(selected);
+    closeDropdown(true);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (!isOpen) {
+      if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openDropdown();
+      }
+      return;
+    }
+
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeDropdown(true);
+      return;
+    }
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setHighlightedIndex((prev) =>
+        filteredOptions.length === 0 ? 0 : (prev + 1) % filteredOptions.length
+      );
+      return;
+    }
+
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setHighlightedIndex((prev) =>
+        filteredOptions.length === 0
+          ? 0
+          : (prev - 1 + filteredOptions.length) % filteredOptions.length
+      );
+      return;
+    }
+
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const target = filteredOptions[highlightedIndex];
+      if (target) {
+        selectOption(target);
+      }
+    }
+  };
+
+  return (
+    <div ref={containerRef} className="relative" onKeyDown={handleKeyDown}>
+      <label
+        htmlFor={controlId}
+        className="block text-sm font-semibold text-green-950 mb-1.5"
+      >
+        {label}
+        {required && (
+          <span className="text-red-700 ml-1" aria-hidden="true">
+            *
+          </span>
+        )}
+      </label>
+
+      <input type="hidden" name={name} value={value} />
+
+      <div className="relative">
+        <button
+          ref={triggerRef}
+          id={controlId}
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          aria-controls={listboxId}
+          aria-invalid={invalid || undefined}
+          aria-describedby={describedBy}
+          onClick={() => (isOpen ? closeDropdown(false) : openDropdown())}
+          className={`w-full min-h-12 px-4 py-3 pr-11 text-left rounded-xl border bg-white/95 shadow-sm transition duration-150 flex items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 ${
+            invalid
+              ? "border-red-600 ring-2 ring-red-200"
+              : isOpen
+              ? "border-green-800 ring-2 ring-green-800/20"
+              : "border-stone-300 hover:border-green-800/60"
+          }`}
+        >
+          <span
+            className={`truncate text-base ${
+              value ? "text-stone-900 font-medium" : "text-stone-500"
+            }`}
+          >
+            {value || placeholder}
+          </span>
+        </button>
+
+        <div className="absolute inset-y-0 right-2 flex items-center gap-1">
+          {value && (
+            <button
+              type="button"
+              aria-label="Clear selected name"
+              onClick={(e) => {
+                e.stopPropagation();
+                onChange("");
+                triggerRef.current?.focus();
+              }}
+              className="p-1.5 rounded-lg text-stone-400 hover:text-red-700 hover:bg-red-50 transition focus-visible:outline-2 focus-visible:outline-green-800"
+            >
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </button>
+          )}
+          <span className="pointer-events-none p-1 text-green-900/70">
+            <svg
+              className={`w-4 h-4 transition-transform duration-200 ${
+                isOpen ? "rotate-180" : ""
+              }`}
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fillRule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      {isOpen && (
+        <div className="dropdown-panel absolute z-30 mt-2 w-full rounded-xl border border-stone-200 bg-white shadow-xl overflow-hidden">
+          <div className="p-2 border-b border-stone-100 bg-stone-50/80">
+            <div className="relative">
+              <svg
+                className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              <input
+                ref={searchInputRef}
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setHighlightedIndex(0);
+                }}
+                placeholder="Type to search a name..."
+                aria-label="Search name"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                className="w-full pl-9 pr-3 py-2 text-base rounded-lg border border-stone-200 bg-white text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-green-800 focus:ring-2 focus:ring-green-800/20"
+              />
+            </div>
+          </div>
+
+          <div
+            id={listboxId}
+            role="listbox"
+            aria-label={label}
+            className="max-h-60 overflow-y-auto py-1"
+          >
+            {filteredOptions.length === 0 ? (
+              <div className="px-4 py-6 text-center text-sm text-stone-500">
+                No results for &ldquo;{query}&rdquo;
+              </div>
+            ) : (
+              filteredOptions.map((option, index) => {
+                const isSelected = option === value;
+                const isHighlighted = index === highlightedIndex;
+                return (
+                  <button
+                    key={option}
+                    ref={(el) => {
+                      optionRefs.current[index] = el;
+                    }}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onMouseEnter={() => setHighlightedIndex(index)}
+                    onClick={() => selectOption(option)}
+                    className={`w-full px-4 py-2.5 text-left text-base flex items-center justify-between transition-colors ${
+                      isHighlighted
+                        ? "bg-green-900/10 text-green-950"
+                        : "text-stone-800"
+                    } ${isSelected ? "font-semibold text-green-900" : ""}`}
+                  >
+                    <span className="truncate">{option}</span>
+                    {isSelected && (
+                      <svg
+                        className="w-4 h-4 text-green-800 shrink-0"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    )}
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

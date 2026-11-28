@@ -4,11 +4,12 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const { name }: { name: string } = await request.json();
+    const { name }: { name?: string } = await request.json();
+    const targetName = name?.trim() ?? "";
 
-    if (!name) {
+    if (!targetName) {
       return NextResponse.json(
-        { error: "Nama harus diisi." },
+        { error: "Name is required." },
         { status: 400 }
       );
     }
@@ -29,21 +30,29 @@ export async function POST(request: Request) {
     const rows = res.data.values ?? [];
 
     const found = rows.find(
-      (row) => row[0]?.toLowerCase() === name.toLowerCase()
+      (row) => row[0]?.trim().toLowerCase() === targetName.toLowerCase()
     );
 
     if (!found) {
       return NextResponse.json(
-        { error: "Nama tidak ditemukan." },
+        { error: "Name not found." },
         { status: 404 }
       );
     }
 
+    const hasLegacyColumns = Boolean(found[2]?.trim() || found[3]?.trim());
+    if (hasLegacyColumns) {
+      return NextResponse.json({
+        name: found[0],
+        w1: found[1],
+        w2: found[2],
+        w3: found[3],
+      });
+    }
+
     return NextResponse.json({
       name: found[0],
-      w1: found[1],
-      w2: found[2],
-      w3: found[3],
+      wishlist: found[1] ?? "",
     });
   } catch (err) {
     const error = err as Error;
