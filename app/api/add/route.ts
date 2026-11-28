@@ -1,5 +1,3 @@
-// app/api/add/route.ts
-import { google } from "googleapis";
 import { NextResponse } from "next/server";
 
 interface AddRequest {
@@ -21,22 +19,27 @@ export async function POST(request: Request) {
       );
     }
 
-    const auth = new google.auth.JWT({
-      email: process.env.GOOGLE_SERVICE_EMAIL!,
-      key: process.env.GOOGLE_PRIVATE_KEY!.replace(/\\n/gm, "\n"),
-      scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+    const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
+    if (!scriptUrl) {
+      return NextResponse.json(
+        { error: "GOOGLE_SCRIPT_URL is not configured." },
+        { status: 500 }
+      );
+    }
+
+    const res = await fetch(scriptUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "add", name, wishlist }),
     });
 
-    const sheets = google.sheets({ version: "v4", auth });
-
-    await sheets.spreadsheets.values.append({
-      spreadsheetId: process.env.GOOGLE_SHEET_ID!,
-      range: "Sheet1!A:B",
-      valueInputOption: "RAW",
-      requestBody: {
-        values: [[name, wishlist]],
-      },
-    });
+    const data = await res.json();
+    if (!data.success) {
+      return NextResponse.json(
+        { error: data.error || "Failed to save data" },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({ success: true });
   } catch (err) {
