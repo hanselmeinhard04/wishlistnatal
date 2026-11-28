@@ -17,7 +17,7 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   title: "Christmas Wishlist — PBC DPG",
   description:
-    "Share your Christmas gift wishes and discover gift ideas for PBC DPG family & friends.",
+    "Share your Christmas gift wishes and discover gift ideas for PBC DPG members.",
   icons: "/bell.png",
 };
 
