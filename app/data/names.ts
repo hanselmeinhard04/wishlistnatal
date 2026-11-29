@@ -40,6 +40,9 @@ const RAW_NAMES: string[] = [
 "FILIPUS SIMARE-MARE",
 "JANE DEBRA",
 "RICO RICARDO",
+"BU SISKA (BCA Finance)",
+"PAK DHONI (BCA Finance)",
+"PAK MIKHA (BCA Finance)"
 ];
 
 export const SORTED_NAMES: string[] = [...RAW_NAMES].sort((a, b) =>
