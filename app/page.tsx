@@ -1,118 +1,102 @@
 import Link from "next/link";
-import ChristmasLights from "./components/ChristmasLights";
-import Snowfall from "./components/Snowfall";
+import StarCrest from "./components/StarCrest";
 
 export default function Home() {
   return (
-    <main className="relative min-h-dvh bg-[#0e3122] text-white flex flex-col justify-between overflow-hidden">
-      <Snowfall />
-
-      {/* Warm candlelight radial glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-amber-400/15 blur-3xl"
-      />
-
-      <div className="relative z-10 w-full pt-1">
-        <ChristmasLights />
-      </div>
-
-      <section className="card-enter relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-5 text-center max-w-lg mx-auto w-full">
-        <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs font-semibold tracking-[0.2em] uppercase">
-          PBC DPG
-        </span>
-
-        <div className="mt-3 mb-1 relative flex items-center justify-center">
-          <div
-            aria-hidden="true"
-            className="absolute w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-amber-300/20 blur-2xl"
-          />
-          <img
-            src="/bell.png"
-            alt="Christmas Bell"
-            className="bell-sway relative w-28 sm:w-40 drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]"
-          />
-        </div>
-
-        <h1 className="font-display mt-1 text-4xl sm:text-6xl font-bold tracking-tight text-[#FBF6EE] leading-[1.08]">
-          Christmas
-          <span className="block text-[#F6C967]">Wishlist</span>
-        </h1>
-
-        <p className="mt-2.5 text-sm sm:text-base text-emerald-100/85 max-w-sm leading-relaxed">
-          Make Christmas gifting thoughtful and effortless for everyone.
-        </p>
-
-        {/* Interactive Holiday Choice Cards */}
-        <div className="mt-7 w-full flex flex-col gap-3.5 text-left">
-          <Link
-            href="/add"
-            className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#C4282E] to-[#961B20] p-4 sm:p-5 border border-amber-200/35 shadow-[0_16px_38px_-10px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_44px_-10px_rgba(196,40,46,0.45)] hover:-translate-y-0.5 active:scale-[0.985] transition duration-150 flex items-center gap-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber-300"
-          >
-            <div
-              aria-hidden="true"
-              className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-inner"
-            >
-              🎁
+    <main className="min-h-dvh executive-backdrop flex flex-col justify-between px-4 sm:px-6 py-8 sm:py-12">
+      <section className="folio-enter my-auto w-full max-w-2xl mx-auto">
+        <div className="rounded-xl bg-[#F7F8FA] text-[#16212E] p-2.5 sm:p-3.5 shadow-[0_28px_70px_-18px_rgba(0,0,0,0.6)] border border-[#D6BA7C]/35">
+          <div className="rounded-lg border border-[#B89652]/45 bg-[#F7F8FA] px-6 py-8 sm:px-11 sm:py-11">
+            <div className="flex items-center justify-between gap-4 border-b border-[#B89652]/25 pb-5">
+              <span className="text-sm font-semibold text-[#0B1A2B]">
+                KCU DPG
+              </span>
+              <span className="text-sm text-[#526071]">
+                Christmas Gift Registry
+              </span>
             </div>
-            <div className="flex-1 min-w-0">
-              <h2 className="font-display text-lg sm:text-xl font-bold text-white leading-snug">
-                Write My Wishlist
-              </h2>
-              <p className="text-xs sm:text-sm text-rose-100/90 mt-0.5 leading-snug">
-                Share the gift you&apos;re hoping for this Christmas
+
+            <div className="text-center">
+              <StarCrest variant="hero" className="mx-auto mt-7 mb-5" />
+
+              <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-[-0.015em] text-[#0B1A2B]">
+                Christmas Wishlist
+              </h1>
+
+              <p className="mt-3 text-sm sm:text-base text-[#526071] max-w-md mx-auto leading-relaxed">
+                Share your preferred Christmas gift or look up a colleague&apos;s
+                wish list with ease.
               </p>
             </div>
-            <span
-              aria-hidden="true"
-              className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-white/90 group-hover:translate-x-0.5 transition-transform shrink-0"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
-                <path
-                  fillRule="evenodd"
-                  d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </span>
-          </Link>
 
-          <Link
-            href="/get"
-            className="group relative overflow-hidden rounded-3xl bg-[#FBF6EE] text-[#1b241e] p-4 sm:p-5 border-2 border-[#D8A648]/55 shadow-[0_16px_38px_-10px_rgba(0,0,0,0.45)] hover:border-[#D8A648] hover:-translate-y-0.5 active:scale-[0.985] transition duration-150 flex items-center gap-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber-300"
-          >
-            <div
-              aria-hidden="true"
-              className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#14452F]/10 border border-[#14452F]/15 flex items-center justify-center text-2xl sm:text-3xl shrink-0"
-            >
-              🎄
+            <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Link
+                href="/add"
+                className="group rounded-lg bg-[#7B1E2E] text-white p-5 sm:p-6 border border-[#7B1E2E] hover:bg-[#631624] active:scale-[0.99] transition flex flex-col justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#7B1E2E]"
+              >
+                <div className="w-10 h-10 rounded-md bg-white/10 border border-[#D6BA7C]/30 flex items-center justify-center text-[#D6BA7C]">
+                  <svg
+                    className="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="8" width="18" height="4" rx="1" />
+                    <path d="M12 8v13" />
+                    <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 className="font-display text-2xl font-semibold text-white">
+                    Write Your Wishlist
+                  </h2>
+                  <p className="mt-1 text-sm text-rose-100/90 leading-relaxed">
+                    Record the gift you would like to receive.
+                  </p>
+                </div>
+              </Link>
+
+              <Link
+                href="/get"
+                className="group rounded-lg bg-white text-[#16212E] p-5 sm:p-6 border border-[#0B1A2B]/15 hover:border-[#B89652] hover:bg-[#FCFBF8] active:scale-[0.99] transition flex flex-col justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#0B1A2B]"
+              >
+                <div className="w-10 h-10 rounded-md bg-[#0B1A2B]/[0.05] border border-[#0B1A2B]/10 flex items-center justify-center text-[#0B1A2B]">
+                  <svg
+                    className="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                    <circle cx="11.5" cy="9.5" r="2.25" />
+                    <path d="m13.2 11.2 1.55 1.55" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 className="font-display text-2xl font-semibold text-[#0B1A2B]">
+                    View a Wishlist
+                  </h2>
+                  <p className="mt-1 text-sm text-[#526071] leading-relaxed">
+                    Find a colleague&apos;s gift preference.
+                  </p>
+                </div>
+              </Link>
             </div>
-            <div className="flex-1 min-w-0">
-              <h2 className="font-display text-lg sm:text-xl font-bold text-[#0e3122] leading-snug">
-                View a Wishlist
-              </h2>
-              <p className="text-xs sm:text-sm text-stone-600 mt-0.5 leading-snug">
-                Look up gift ideas
-              </p>
-            </div>
-            <span
-              aria-hidden="true"
-              className="w-9 h-9 rounded-full bg-[#14452F]/10 flex items-center justify-center text-[#14452F] group-hover:translate-x-0.5 transition-transform shrink-0"
-            >
-              <svg className="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
-                <path
-                  fillRule="evenodd"
-                  d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </span>
-          </Link>
+          </div>
         </div>
       </section>
 
-      <footer className="relative z-10 pb-5 pt-2 text-center text-xs text-emerald-200/60 px-4">
-        Christmas Celebration • PBC DPG
+      <footer className="mt-8 text-center text-xs text-slate-300/65">
+        KCU DPG Christmas Gift Exchange
       </footer>
     </main>
   );

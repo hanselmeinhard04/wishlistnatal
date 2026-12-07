@@ -20,10 +20,12 @@ export async function POST(request: Request) {
       );
     }
 
+    const sheet = process.env.GOOGLE_SHEET_NAME?.trim() || "KCU DPG";
+
     const res = await fetch(scriptUrl, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ action: "get", name: targetName }),
+      body: JSON.stringify({ action: "get", sheet, name: targetName }),
     });
 
     const data = await res.json();

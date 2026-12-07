@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --color-pine: #0e3122;
-  --color-pine-mid: #164732;
-  --color-cream: #fbf6ee;
-  --color-cream-warm: #f3eadc;
-  --color-crimson: #b8252a;
-  --color-gold: #d8a648;
-  --color-ink: #1b241e;
+  --color-midnight: #0b1a2b;
+  --color-midnight-soft: #142b44;
+  --color-alabaster: #f7f8fa;
+  --color-champagne: #b89652;
+  --color-champagne-light: #d6ba7c;
+  --color-burgundy: #7b1e2e;
+  --color-ink: #16212e;
+  --color-muted: #526071;
 }
 
 body {
-  background-color: var(--color-pine);
+  background-color: var(--color-midnight);
   color: var(--color-ink);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-tap-highlight-color: transparent;
@@ -21,72 +22,31 @@ body {
   font-family: var(--font-display), Georgia, serif;
 }
 
-/* Subtle falling snow */
-.snowflake {
-  position: absolute;
-  top: -12px;
-  border-radius: 9999px;
-  background-color: #ffffff;
-  box-shadow: 0 0 8px rgb(255 255 255 / 0.6);
-  animation-name: snowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+.executive-backdrop {
+  background-color: var(--color-midnight);
+  background-image:
+    radial-gradient(
+      ellipse 70% 45% at 50% 0%,
+      rgba(214, 186, 124, 0.11) 0%,
+      rgba(20, 43, 68, 0.35) 52%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 85% 60% at 50% 100%,
+      rgba(20, 43, 68, 0.65) 0%,
+      transparent 75%
+    );
 }
 
-@keyframes snowfall {
-  0% {
-    transform: translate3d(0, -8vh, 0);
-  }
-  50% {
-    transform: translate3d(16px, 50vh, 0);
-  }
-  100% {
-    transform: translate3d(-10px, 108vh, 0);
-  }
+/* Single calm entrance for stationery folio */
+.folio-enter {
+  animation: folio-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Gentle bell sway */
-.bell-sway {
-  transform-origin: top center;
-  animation: bell-sway 4.8s ease-in-out infinite;
-}
-
-@keyframes bell-sway {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
-}
-
-/* Warm Christmas string light twinkle */
-.bulb-twinkle {
-  animation: bulb-twinkle 2.8s ease-in-out infinite;
-}
-
-@keyframes bulb-twinkle {
-  0%,
-  100% {
-    opacity: 0.65;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-/* Single orchestrated entrance */
-.card-enter {
-  animation: card-enter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes card-enter {
+@keyframes folio-enter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -97,7 +57,7 @@ body {
 /* Dropdown open animation from trigger */
 .dropdown-panel {
   transform-origin: top center;
-  animation: dropdown-open 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: dropdown-open 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes dropdown-open {
@@ -112,15 +72,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .snowflake,
-  .bell-sway,
-  .bulb-twinkle,
-  .card-enter,
+  .folio-enter,
   .dropdown-panel {
     animation: none !important;
-  }
-
-  .snowflake {
-    display: none;
   }
 }

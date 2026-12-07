@@ -150,11 +150,11 @@ export default function SearchableNameSelect({
     <div ref={containerRef} className="relative" onKeyDown={handleKeyDown}>
       <label
         htmlFor={controlId}
-        className="block text-sm font-semibold text-green-950 mb-1.5"
+        className="block text-sm font-medium text-[#16212E] mb-1.5"
       >
         {label}
         {required && (
-          <span className="text-red-700 ml-1" aria-hidden="true">
+          <span className="text-[#7B1E2E] ml-1" aria-hidden="true">
             *
           </span>
         )}
@@ -170,20 +170,19 @@ export default function SearchableNameSelect({
           aria-haspopup="listbox"
           aria-expanded={isOpen}
           aria-controls={listboxId}
-          aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           onClick={() => (isOpen ? closeDropdown(false) : openDropdown())}
-          className={`w-full min-h-12 px-4 py-3 pr-11 text-left rounded-xl border bg-white/95 shadow-sm transition duration-150 flex items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 ${
+          className={`w-full min-h-12 px-4 py-3 pr-14 text-left rounded-lg border bg-white shadow-xs transition duration-150 flex items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1A2B] ${
             invalid
-              ? "border-red-600 ring-2 ring-red-200"
+              ? "border-[#7B1E2E] ring-2 ring-[#7B1E2E]/15"
               : isOpen
-              ? "border-green-800 ring-2 ring-green-800/20"
-              : "border-stone-300 hover:border-green-800/60"
+              ? "border-[#0B1A2B] ring-2 ring-[#0B1A2B]/15"
+              : "border-slate-300 hover:border-[#0B1A2B]/50"
           }`}
         >
           <span
             className={`truncate text-base ${
-              value ? "text-stone-900 font-medium" : "text-stone-500"
+              value ? "text-[#16212E] font-medium" : "text-slate-400"
             }`}
           >
             {value || placeholder}
@@ -200,7 +199,7 @@ export default function SearchableNameSelect({
                 onChange("");
                 triggerRef.current?.focus();
               }}
-              className="p-1.5 rounded-lg text-stone-400 hover:text-red-700 hover:bg-red-50 transition focus-visible:outline-2 focus-visible:outline-green-800"
+              className="p-1.5 rounded-md text-slate-500 hover:text-[#7B1E2E] hover:bg-[#FDF2F4] transition focus-visible:outline-2 focus-visible:outline-[#0B1A2B]"
             >
               <svg
                 className="w-4 h-4"
@@ -216,7 +215,7 @@ export default function SearchableNameSelect({
               </svg>
             </button>
           )}
-          <span className="pointer-events-none p-1 text-green-900/70">
+          <span className="pointer-events-none p-1 text-[#0B1A2B]/70">
             <svg
               className={`w-4 h-4 transition-transform duration-200 ${
                 isOpen ? "rotate-180" : ""
@@ -236,11 +235,11 @@ export default function SearchableNameSelect({
       </div>
 
       {isOpen && (
-        <div className="dropdown-panel absolute z-30 mt-2 w-full rounded-xl border border-stone-200 bg-white shadow-xl overflow-hidden">
-          <div className="p-2 border-b border-stone-100 bg-stone-50/80">
+        <div className="dropdown-panel absolute z-30 mt-2 w-full rounded-lg border border-slate-200 bg-white shadow-[0_18px_40px_-12px_rgba(11,26,43,0.28)] overflow-hidden">
+          <div className="p-2 border-b border-slate-100 bg-slate-50/80">
             <div className="relative">
               <svg
-                className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"
@@ -264,7 +263,7 @@ export default function SearchableNameSelect({
                 autoCorrect="off"
                 autoCapitalize="none"
                 spellCheck={false}
-                className="w-full pl-9 pr-3 py-2 text-base rounded-lg border border-stone-200 bg-white text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-green-800 focus:ring-2 focus:ring-green-800/20"
+                className="w-full pl-9 pr-3 py-2 text-base rounded-md border border-slate-200 bg-white text-[#16212E] placeholder:text-slate-400 focus:outline-none focus:border-[#0B1A2B] focus:ring-2 focus:ring-[#0B1A2B]/15"
               />
             </div>
           </div>
@@ -276,7 +275,7 @@ export default function SearchableNameSelect({
             className="max-h-60 overflow-y-auto py-1"
           >
             {filteredOptions.length === 0 ? (
-              <div className="px-4 py-6 text-center text-sm text-stone-500">
+              <div className="px-4 py-6 text-center text-sm text-slate-500">
                 No results for &ldquo;{query}&rdquo;
               </div>
             ) : (
@@ -296,14 +295,14 @@ export default function SearchableNameSelect({
                     onClick={() => selectOption(option)}
                     className={`w-full px-4 py-2.5 text-left text-base flex items-center justify-between transition-colors ${
                       isHighlighted
-                        ? "bg-green-900/10 text-green-950"
-                        : "text-stone-800"
-                    } ${isSelected ? "font-semibold text-green-900" : ""}`}
+                        ? "bg-[#0B1A2B]/[0.06] text-[#0B1A2B]"
+                        : "text-[#16212E]"
+                    } ${isSelected ? "font-semibold text-[#7B1E2E]" : ""}`}
                   >
                     <span className="truncate">{option}</span>
                     {isSelected && (
                       <svg
-                        className="w-4 h-4 text-green-800 shrink-0"
+                        className="w-4 h-4 text-[#7B1E2E] shrink-0"
                         viewBox="0 0 20 20"
                         fill="currentColor"
                         aria-hidden="true"

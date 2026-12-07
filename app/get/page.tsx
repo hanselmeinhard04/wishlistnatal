@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import FestiveHeader from "../components/FestiveHeader";
+import ExecutiveHeader from "../components/ExecutiveHeader";
 import SearchableNameSelect from "../components/SearchableNameSelect";
-import Snowfall from "../components/Snowfall";
 import { SORTED_NAMES } from "../data/names";
 
 interface WishlistData {
@@ -40,8 +39,17 @@ export default function GetPage() {
 
       setLoading(false);
 
+      if (res.status === 404) {
+        setError("No wishlist has been recorded for this name yet.");
+        return;
+      }
+
       if (!res.ok) {
-        setError("No wishlist found for this name yet.");
+        const errData = await res.json().catch(() => ({}));
+        setError(
+          errData.error ||
+            "Unable to retrieve wishlist right now. Please try again."
+        );
         return;
       }
 
@@ -60,96 +68,92 @@ export default function GetPage() {
     : [];
 
   return (
-    <main className="relative min-h-dvh bg-[#0e3122] flex flex-col pb-8 overflow-x-hidden">
-      <Snowfall />
-      <FestiveHeader activeTab="get" />
+    <main className="min-h-dvh executive-backdrop flex flex-col pb-10 overflow-x-hidden">
+      <ExecutiveHeader activeTab="get" />
 
-      <div className="card-enter relative z-10 w-full max-w-lg mx-auto px-4 flex-1 flex items-start sm:items-center">
-        <div className="w-full rounded-3xl bg-[#FBF6EE] text-[#1b241e] p-5 sm:p-8 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.55)] border-2 border-[#D8A648]/45">
-          <div className="mb-6">
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0e3122]">
-              Find a Wishlist
-            </h1>
-            <p className="mt-1.5 text-sm text-stone-600 leading-relaxed">
-              Choose a friend&apos;s name to see the Christmas gift they&apos;re
-              wishing for.
-            </p>
-          </div>
-
-          <search>
-            <form
-              onSubmit={handleSearch}
-              noValidate
-              aria-label="Search Wishlist Form"
-              className="space-y-4"
-            >
-              <SearchableNameSelect
-                id="search-name"
-                name="name"
-                label="Name"
-                options={SORTED_NAMES}
-                value={name}
-                onChange={(val) => {
-                  setName(val);
-                  if (error) setError("");
-                }}
-                placeholder="Search or select a name..."
-                required
-              />
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full min-h-14 px-6 py-3.5 rounded-2xl bg-[#14452F] text-white font-semibold text-base sm:text-lg shadow-md hover:bg-[#19573b] active:scale-[0.98] transition duration-150 disabled:opacity-60 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14452F]"
-              >
-                {loading ? "Searching..." : "🔍 View Wishlist"}
-              </button>
-            </form>
-          </search>
-
-          {error && (
-            <div
-              role="alert"
-              aria-live="polite"
-              className="mt-5 p-3.5 bg-red-50 border border-red-200 text-red-800 rounded-2xl text-sm text-center font-medium"
-            >
-              {error}
+      <div className="folio-enter w-full max-w-xl mx-auto px-4 sm:px-6 flex-1 flex items-start sm:items-center">
+        <div className="w-full rounded-xl bg-[#F7F8FA] text-[#16212E] p-2.5 sm:p-3 shadow-[0_28px_70px_-18px_rgba(0,0,0,0.6)] border border-[#D6BA7C]/35">
+          <div className="rounded-lg border border-[#B89652]/45 bg-[#F7F8FA] px-5 py-6 sm:px-8 sm:py-8">
+            <div className="mb-6">
+              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#0B1A2B]">
+                Find a Wishlist
+              </h1>
+              <p className="mt-1.5 text-sm text-[#526071] leading-relaxed">
+                Select a colleague&apos;s name to view their Christmas gift
+                preference.
+              </p>
             </div>
-          )}
 
-          {data && (
-            <div className="card-enter mt-6 p-5 rounded-2xl border-2 border-[#D8A648]/50 bg-white shadow-sm">
-              <div className="flex items-center gap-2.5 pb-3 mb-3 border-b border-stone-200">
-                <span className="text-2xl" aria-hidden="true">
-                  🎁
-                </span>
-                <div>
-                  <p className="text-xs font-medium text-stone-500">
-                    Christmas Wishlist
+            <search>
+              <form
+                onSubmit={handleSearch}
+                noValidate
+                aria-label="Search Wishlist Form"
+                className="space-y-4"
+              >
+                <SearchableNameSelect
+                  id="search-name"
+                  name="name"
+                  label="Name"
+                  options={SORTED_NAMES}
+                  value={name}
+                  onChange={(val) => {
+                    setName(val);
+                    if (error) setError("");
+                  }}
+                  placeholder="Select or search a name..."
+                  required
+                />
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full min-h-12 px-6 py-3 rounded-lg bg-[#0B1A2B] text-white font-medium text-base shadow-xs hover:bg-[#142B44] active:scale-[0.99] transition duration-150 disabled:opacity-60 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1A2B]"
+                >
+                  {loading ? "Searching..." : "View Wishlist"}
+                </button>
+              </form>
+            </search>
+
+            {error && (
+              <div
+                role="alert"
+                aria-live="polite"
+                className="mt-5 p-3.5 rounded-lg bg-[#FDF2F4] border border-[#7B1E2E]/30 text-[#7B1E2E] text-sm font-medium"
+              >
+                {error}
+              </div>
+            )}
+
+            {data && (
+              <div className="folio-enter mt-6 p-5 sm:p-6 rounded-lg bg-white border border-slate-200 border-l-4 border-l-[#B89652] shadow-xs">
+                <div className="pb-3 mb-3.5 border-b border-slate-200">
+                  <p className="text-xs font-medium text-[#526071]">
+                    Gift preference
                   </p>
-                  <h2 className="font-display text-xl font-bold text-[#0e3122]">
+                  <h2 className="font-display text-2xl font-semibold text-[#0B1A2B] mt-0.5">
                     {data.name}
                   </h2>
                 </div>
-              </div>
 
-              {data.wishlist ? (
-                <p className="text-stone-800 text-base leading-relaxed whitespace-pre-wrap">
-                  {data.wishlist}
-                </p>
-              ) : legacyItems.length > 1 ? (
-                <ul className="text-stone-800 text-base space-y-2 list-decimal list-inside">
-                  {legacyItems.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-stone-800 text-base leading-relaxed whitespace-pre-wrap">
-                  {legacyItems[0] ?? "-"}
-                </p>
-              )}
-            </div>
-          )}
+                {data.wishlist ? (
+                  <p className="text-[#16212E] text-base leading-relaxed whitespace-pre-wrap">
+                    {data.wishlist}
+                  </p>
+                ) : legacyItems.length > 1 ? (
+                  <ul className="text-[#16212E] text-base space-y-2 list-decimal list-inside">
+                    {legacyItems.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-[#16212E] text-base leading-relaxed whitespace-pre-wrap">
+                    {legacyItems[0] ?? "-"}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </main>
