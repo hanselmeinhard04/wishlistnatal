@@ -272,7 +272,7 @@ export default function SearchableNameSelect({
             id={listboxId}
             role="listbox"
             aria-label={label}
-            className="max-h-60 overflow-y-auto py-1"
+            className="max-h-52 sm:max-h-60 overflow-y-auto overscroll-contain py-1"
           >
             {filteredOptions.length === 0 ? (
               <div className="px-4 py-6 text-center text-sm text-slate-400">

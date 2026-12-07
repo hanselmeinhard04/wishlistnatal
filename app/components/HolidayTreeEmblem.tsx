@@ -6,9 +6,9 @@ interface HolidayTreeEmblemProps {
 }
 
 const SIZE_MAP = {
-  hero: "w-32 h-36 sm:w-40 sm:h-44",
+  hero: "w-24 h-28 sm:w-40 sm:h-44",
   seal: "w-16 h-20",
-  mark: "w-8 h-8",
+  mark: "w-7 h-7 sm:w-8 sm:h-8",
 } as const;
 
 export default function HolidayTreeEmblem({

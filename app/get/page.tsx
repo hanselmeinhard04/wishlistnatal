@@ -69,20 +69,20 @@ export default function GetPage() {
     : [];
 
   return (
-    <main className="relative min-h-dvh winter-gala-bg text-white flex flex-col pb-10 overflow-x-hidden">
+    <main className="relative min-h-dvh winter-gala-bg text-white flex flex-col pb-28 sm:pb-10 overflow-x-hidden">
       <WinterSparkles />
       <ExecutiveHeader activeTab="get" />
 
       <div className="card-enter relative z-10 w-full max-w-xl mx-auto px-4 sm:px-6 flex-1 flex items-start sm:items-center">
-        <div className="glass-card relative w-full rounded-2xl p-6 sm:p-8 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.65)]">
+        <div className="glass-card relative w-full rounded-2xl p-5 sm:p-8 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.65)]">
           {/* Subtle top metallic gold hairline */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E8C872]/60 to-transparent"
+            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#E8C872]/60 to-transparent"
           />
 
-          <div className="mb-6 flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[#E8C872]/15 border border-[#E8C872]/35 flex items-center justify-center text-[#F3D88B] shrink-0 mt-0.5">
+          <div className="mb-6 flex items-start gap-3.5 sm:gap-4">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#E8C872]/15 border border-[#E8C872]/35 flex items-center justify-center text-[#F3D88B] shrink-0 mt-0.5">
               <svg
                 className="w-5 h-5"
                 viewBox="0 0 24 24"
@@ -99,7 +99,7 @@ export default function GetPage() {
               </svg>
             </div>
             <div>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+              <h1 className="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">
                 Find a Wishlist
               </h1>
               <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">

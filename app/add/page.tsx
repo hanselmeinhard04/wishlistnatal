@@ -67,20 +67,20 @@ export default function AddPage() {
   };
 
   return (
-    <main className="relative min-h-dvh winter-gala-bg text-white flex flex-col pb-10 overflow-x-hidden">
+    <main className="relative min-h-dvh winter-gala-bg text-white flex flex-col pb-20 sm:pb-10 overflow-x-hidden">
       <WinterSparkles />
       <ExecutiveHeader activeTab="add" />
 
       <div className="card-enter relative z-10 w-full max-w-xl mx-auto px-4 sm:px-6 flex-1 flex items-start sm:items-center">
-        <div className="glass-card relative w-full rounded-2xl p-6 sm:p-8 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.65)] overflow-hidden">
+        <div className="glass-card relative w-full rounded-2xl p-5 sm:p-8 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.65)]">
           {/* Subtle top metallic gold hairline */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E8C872]/60 to-transparent"
+            className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#E8C872]/60 to-transparent"
           />
 
-          <div className="mb-6 flex items-start gap-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#C4263B]/35 to-[#9E1B2D]/25 border border-[#E8C872]/30 flex items-center justify-center text-[#F3D88B] shrink-0 mt-0.5">
+          <div className="mb-6 flex items-start gap-3.5 sm:gap-4">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#C4263B]/35 to-[#9E1B2D]/25 border border-[#E8C872]/30 flex items-center justify-center text-[#F3D88B] shrink-0 mt-0.5">
               <svg
                 className="w-5 h-5"
                 viewBox="0 0 24 24"
@@ -98,7 +98,7 @@ export default function AddPage() {
               </svg>
             </div>
             <div>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+              <h1 className="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">
                 Write Your Wishlist
               </h1>
               <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
@@ -142,7 +142,7 @@ export default function AddPage() {
               <textarea
                 id="wishlist-gift"
                 name="wishlist"
-                rows={5}
+                rows={4}
                 maxLength={500}
                 required
                 aria-invalid={wishlistInvalid || undefined}
@@ -153,7 +153,7 @@ export default function AddPage() {
                   setWishlist(e.target.value);
                   if (errorMsg) setErrorMsg("");
                 }}
-                className={`w-full px-4 py-3 text-base rounded-xl border bg-[#071324]/85 text-white placeholder:text-slate-400 shadow-inner resize-y min-h-36 transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C872] ${
+                className={`w-full px-4 py-3 text-base rounded-xl border bg-[#071324]/85 text-white placeholder:text-slate-400 shadow-inner resize-y min-h-32 sm:min-h-36 transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C872] ${
                   wishlistInvalid
                     ? "border-[#F27482] ring-2 ring-[#F27482]/20"
                     : "border-white/15 hover:border-[#E8C872]/50"
