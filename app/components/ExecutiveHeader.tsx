@@ -1,5 +1,5 @@
 import Link from "next/link";
-import StarCrest from "./StarCrest";
+import HolidayTreeEmblem from "./HolidayTreeEmblem";
 
 interface ExecutiveHeaderProps {
   activeTab: "add" | "get";
@@ -7,27 +7,27 @@ interface ExecutiveHeaderProps {
 
 export default function ExecutiveHeader({ activeTab }: ExecutiveHeaderProps) {
   return (
-    <header className="relative z-10 w-full max-w-xl mx-auto px-4 sm:px-6 pt-6 pb-5">
+    <header className="relative z-10 w-full max-w-xl mx-auto px-4 sm:px-6 pt-5 pb-4">
       <div className="flex items-center justify-between gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 min-h-11 px-2.5 py-1.5 -ml-2 rounded-lg text-sm font-medium text-[#F7F8FA] hover:text-[#D6BA7C] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6BA7C]"
+          className="inline-flex items-center gap-2.5 min-h-11 px-2 py-1.5 -ml-2 rounded-xl text-sm font-semibold text-white hover:text-[#F3D88B] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C872]"
         >
-          <StarCrest variant="mark" />
-          <span className="tracking-wide font-semibold">KCU DPG</span>
+          <HolidayTreeEmblem variant="mark" />
+          <span className="font-display tracking-wide text-base">KCU DPG</span>
         </Link>
 
         <nav
           aria-label="Wishlist Navigation"
-          className="inline-flex items-center rounded-lg bg-white/[0.06] border border-[#D6BA7C]/25 p-1"
+          className="inline-flex items-center rounded-xl bg-white/[0.07] backdrop-blur-md border border-white/15 p-1"
         >
           <Link
             href="/add"
             aria-current={activeTab === "add" ? "page" : undefined}
-            className={`min-h-9 inline-flex items-center px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D6BA7C] ${
+            className={`min-h-9 inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#E8C872] ${
               activeTab === "add"
-                ? "bg-[#7B1E2E] text-white shadow-xs"
-                : "text-slate-200/85 hover:text-white"
+                ? "bg-gradient-to-r from-[#C4263B] to-[#9E1B2D] text-white shadow-sm"
+                : "text-slate-300 hover:text-white"
             }`}
           >
             Write Wishlist
@@ -35,10 +35,10 @@ export default function ExecutiveHeader({ activeTab }: ExecutiveHeaderProps) {
           <Link
             href="/get"
             aria-current={activeTab === "get" ? "page" : undefined}
-            className={`min-h-9 inline-flex items-center px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D6BA7C] ${
+            className={`min-h-9 inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#E8C872] ${
               activeTab === "get"
-                ? "bg-[#F7F8FA] text-[#0B1A2B] shadow-xs"
-                : "text-slate-200/85 hover:text-white"
+                ? "bg-gradient-to-r from-[#E8C872] to-[#CFA349] text-[#071426] font-semibold shadow-sm"
+                : "text-slate-300 hover:text-white"
             }`}
           >
             View Wishlist

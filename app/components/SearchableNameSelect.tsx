@@ -150,11 +150,11 @@ export default function SearchableNameSelect({
     <div ref={containerRef} className="relative" onKeyDown={handleKeyDown}>
       <label
         htmlFor={controlId}
-        className="block text-sm font-medium text-[#16212E] mb-1.5"
+        className="block text-sm font-medium text-slate-100 mb-1.5"
       >
         {label}
         {required && (
-          <span className="text-[#7B1E2E] ml-1" aria-hidden="true">
+          <span className="text-[#F27482] ml-1" aria-hidden="true">
             *
           </span>
         )}
@@ -172,17 +172,17 @@ export default function SearchableNameSelect({
           aria-controls={listboxId}
           aria-describedby={describedBy}
           onClick={() => (isOpen ? closeDropdown(false) : openDropdown())}
-          className={`w-full min-h-12 px-4 py-3 pr-14 text-left rounded-lg border bg-white shadow-xs transition duration-150 flex items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1A2B] ${
+          className={`w-full min-h-12 px-4 py-3 pr-14 text-left rounded-xl border bg-[#071324]/85 shadow-inner transition duration-150 flex items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8C872] ${
             invalid
-              ? "border-[#7B1E2E] ring-2 ring-[#7B1E2E]/15"
+              ? "border-[#F27482] ring-2 ring-[#F27482]/20"
               : isOpen
-              ? "border-[#0B1A2B] ring-2 ring-[#0B1A2B]/15"
-              : "border-slate-300 hover:border-[#0B1A2B]/50"
+              ? "border-[#E8C872] ring-2 ring-[#E8C872]/20"
+              : "border-white/15 hover:border-[#E8C872]/50"
           }`}
         >
           <span
             className={`truncate text-base ${
-              value ? "text-[#16212E] font-medium" : "text-slate-400"
+              value ? "text-white font-medium" : "text-slate-400"
             }`}
           >
             {value || placeholder}
@@ -199,7 +199,7 @@ export default function SearchableNameSelect({
                 onChange("");
                 triggerRef.current?.focus();
               }}
-              className="p-1.5 rounded-md text-slate-500 hover:text-[#7B1E2E] hover:bg-[#FDF2F4] transition focus-visible:outline-2 focus-visible:outline-[#0B1A2B]"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-[#F27482] hover:bg-white/10 transition focus-visible:outline-2 focus-visible:outline-[#E8C872]"
             >
               <svg
                 className="w-4 h-4"
@@ -215,7 +215,7 @@ export default function SearchableNameSelect({
               </svg>
             </button>
           )}
-          <span className="pointer-events-none p-1 text-[#0B1A2B]/70">
+          <span className="pointer-events-none p-1 text-[#E8C872]/80">
             <svg
               className={`w-4 h-4 transition-transform duration-200 ${
                 isOpen ? "rotate-180" : ""
@@ -235,8 +235,8 @@ export default function SearchableNameSelect({
       </div>
 
       {isOpen && (
-        <div className="dropdown-panel absolute z-30 mt-2 w-full rounded-lg border border-slate-200 bg-white shadow-[0_18px_40px_-12px_rgba(11,26,43,0.28)] overflow-hidden">
-          <div className="p-2 border-b border-slate-100 bg-slate-50/80">
+        <div className="dropdown-panel absolute z-30 mt-2 w-full rounded-xl border border-white/15 bg-[#0B1D35] shadow-[0_24px_54px_-12px_rgba(0,0,0,0.8)] overflow-hidden">
+          <div className="p-2 border-b border-white/10 bg-[#071324]/90">
             <div className="relative">
               <svg
                 className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -263,7 +263,7 @@ export default function SearchableNameSelect({
                 autoCorrect="off"
                 autoCapitalize="none"
                 spellCheck={false}
-                className="w-full pl-9 pr-3 py-2 text-base rounded-md border border-slate-200 bg-white text-[#16212E] placeholder:text-slate-400 focus:outline-none focus:border-[#0B1A2B] focus:ring-2 focus:ring-[#0B1A2B]/15"
+                className="w-full pl-9 pr-3 py-2 text-base rounded-lg border border-white/15 bg-[#0D223D] text-white placeholder:text-slate-400 focus:outline-none focus:border-[#E8C872] focus:ring-2 focus:ring-[#E8C872]/20"
               />
             </div>
           </div>
@@ -275,7 +275,7 @@ export default function SearchableNameSelect({
             className="max-h-60 overflow-y-auto py-1"
           >
             {filteredOptions.length === 0 ? (
-              <div className="px-4 py-6 text-center text-sm text-slate-500">
+              <div className="px-4 py-6 text-center text-sm text-slate-400">
                 No results for &ldquo;{query}&rdquo;
               </div>
             ) : (
@@ -295,14 +295,14 @@ export default function SearchableNameSelect({
                     onClick={() => selectOption(option)}
                     className={`w-full px-4 py-2.5 text-left text-base flex items-center justify-between transition-colors ${
                       isHighlighted
-                        ? "bg-[#0B1A2B]/[0.06] text-[#0B1A2B]"
-                        : "text-[#16212E]"
-                    } ${isSelected ? "font-semibold text-[#7B1E2E]" : ""}`}
+                        ? "bg-white/10 text-white"
+                        : "text-slate-200"
+                    } ${isSelected ? "font-semibold text-[#F3D88B]" : ""}`}
                   >
                     <span className="truncate">{option}</span>
                     {isSelected && (
                       <svg
-                        className="w-4 h-4 text-[#7B1E2E] shrink-0"
+                        className="w-4 h-4 text-[#F3D88B] shrink-0"
                         viewBox="0 0 20 20"
                         fill="currentColor"
                         aria-hidden="true"

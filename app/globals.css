@@ -1,52 +1,117 @@
 @import "tailwindcss";
 
 :root {
-  --color-midnight: #0b1a2b;
-  --color-midnight-soft: #142b44;
-  --color-alabaster: #f7f8fa;
-  --color-champagne: #b89652;
-  --color-champagne-light: #d6ba7c;
-  --color-burgundy: #7b1e2e;
-  --color-ink: #16212e;
-  --color-muted: #526071;
+  --color-night: #061121;
+  --color-sapphire: #0e2340;
+  --color-gold: #e8c872;
+  --color-gold-deep: #c59b3e;
+  --color-ruby: #c4263b;
+  --color-ruby-deep: #8c1627;
+  --color-ivory: #f8fafc;
 }
 
 body {
-  background-color: var(--color-midnight);
-  color: var(--color-ink);
+  background-color: var(--color-night);
+  color: var(--color-ivory);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
+  font-family: var(--font-display), system-ui, sans-serif;
 }
 
-.executive-backdrop {
-  background-color: var(--color-midnight);
+.winter-gala-bg {
+  background-color: var(--color-night);
   background-image:
     radial-gradient(
-      ellipse 70% 45% at 50% 0%,
-      rgba(214, 186, 124, 0.11) 0%,
-      rgba(20, 43, 68, 0.35) 52%,
+      ellipse 65% 42% at 50% 6%,
+      rgba(232, 200, 114, 0.14) 0%,
+      rgba(14, 35, 64, 0.35) 48%,
       transparent 100%
     ),
     radial-gradient(
-      ellipse 85% 60% at 50% 100%,
-      rgba(20, 43, 68, 0.65) 0%,
-      transparent 75%
+      ellipse 80% 55% at 15% 85%,
+      rgba(16, 108, 86, 0.18) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 75% 55% at 88% 90%,
+      rgba(20, 56, 102, 0.45) 0%,
+      transparent 72%
     );
 }
 
-/* Single calm entrance for stationery folio */
-.folio-enter {
-  animation: folio-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.glass-card {
+  background: rgba(12, 30, 54, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-@keyframes folio-enter {
+/* Soft drifting winter frost & champagne stardust */
+.sparkle-drift {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  animation-name: sparkle-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes sparkle-drift {
+  0% {
+    transform: translate3d(0, -6vh, 0);
+  }
+  50% {
+    transform: translate3d(14px, 52vh, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 108vh, 0);
+  }
+}
+
+/* Gentle levitation for hero Christmas tree */
+.tree-float {
+  animation: tree-float 5.5s ease-in-out infinite;
+}
+
+@keyframes tree-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Warm ornament light pulse */
+.ornament-glow {
+  animation: ornament-glow 3.2s ease-in-out infinite;
+}
+
+@keyframes ornament-glow {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Single crisp card entrance */
+.card-enter {
+  animation: card-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes card-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -72,8 +137,15 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .folio-enter,
+  .sparkle-drift,
+  .tree-float,
+  .ornament-glow,
+  .card-enter,
   .dropdown-panel {
     animation: none !important;
+  }
+
+  .sparkle-drift {
+    display: none;
   }
 }

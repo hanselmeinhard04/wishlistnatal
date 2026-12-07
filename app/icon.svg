@@ -1,38 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0B1A2B" />
+  <rect width="64" height="64" rx="14" fill="#061121" />
   <rect
-    x="4.5"
-    y="4.5"
-    width="55"
-    height="55"
-    rx="10.5"
-    stroke="#D6BA7C"
+    x="3.5"
+    y="3.5"
+    width="57"
+    height="57"
+    rx="11"
+    stroke="#E8C872"
     stroke-opacity="0.45"
-    stroke-width="1.25"
+    stroke-width="1.5"
   />
-  <circle
-    cx="32"
-    cy="32"
-    r="20"
-    stroke="#D6BA7C"
-    stroke-opacity="0.3"
-    stroke-width="1"
-  />
+  {/* Radiant 4-point golden star topper */}
   <path
-    d="M32 10 L35.2 28.8 L54 32 L35.2 35.2 L32 54 L28.8 35.2 L10 32 L28.8 28.8 Z"
-    fill="#D6BA7C"
+    d="M32 7 L34.2 14.2 L41.5 16.5 L34.2 18.8 L32 26 L29.8 18.8 L22.5 16.5 L29.8 14.2 Z"
+    fill="#F7DC88"
   />
-  <path
-    d="M32 22 L34.2 29.8 L42 32 L34.2 34.2 L32 42 L29.8 34.2 L22 32 L29.8 29.8 Z"
-    fill="#0B1A2B"
-    fill-opacity="0.22"
-    transform="rotate(45 32 32)"
-  />
-  <path
-    d="M32 20.5 L34.2 29.8 L43.5 32 L34.2 34.2 L32 43.5 L29.8 34.2 L20.5 32 L29.8 29.8 Z"
-    fill="#D6BA7C"
-    fill-opacity="0.82"
-    transform="rotate(45 32 32)"
-  />
-  <circle cx="32" cy="32" r="2.2" fill="#0B1A2B" />
+  {/* 3-tier faceted emerald tree */}
+  <path d="M32 19 L43 32 H21 Z" fill="#1D8A6B" />
+  <path d="M32 27.5 L46.5 41.5 H17.5 Z" fill="#136E55" />
+  <path d="M32 36 L50 51 H14 Z" fill="#0E5240" />
+  {/* Gold base */}
+  <rect x="28" y="51" width="8" height="5.5" rx="1.5" fill="#E8C872" />
 </svg>
